@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Colours match the EspHub Figma variables (Light / Dark modes). */
+:root {
+  --bg: #ffffff;
+  --card: #f6f7f6;
+  --raised: #e8ebe9;
+  --line: #dce0dd;
+  --input: #7d827e;
+  --fg: #0a0a0a;
+  --muted: #5a605c;
+  --on-accent: #ffffff;
+  --accent: #0c7a3b;
+  --accent-subtle: #dcf3e5;
+  --danger: #c2185b;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0a0a0a;
+  --card: #141414;
+  --raised: #1f1f1f;
+  --line: #383c39;
+  --input: #646966;
+  --fg: #f5f5f5;
+  --muted: #9a9f9b;
+  --on-accent: #050505;
+  --accent: #34d27b;
+  --accent-subtle: #0f2e1d;
+  --danger: #ff5c9d;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-input: var(--input);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-on-accent: var(--on-accent);
+  --color-accent: var(--accent);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-danger: var(--danger);
+  --font-sans: "Rubik", ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* Text styles from Figma */
+.t-display { font-size: 2rem; line-height: 2.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.t-h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; }
+.t-h2 { font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; }
+.t-label { font-size: 0.75rem; line-height: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 2.75rem; padding: 0 1.125rem; border-radius: .75rem; font-weight: 600; font-size: .9375rem; transition: opacity .15s, background .15s; white-space: nowrap; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { opacity: .9; }
+.btn-secondary { background: var(--raised); color: var(--fg); border: 1px solid var(--line); }
+.btn-secondary:hover { border-color: var(--input); }
+.btn-ghost { color: var(--fg); }
+.btn-ghost:hover { background: var(--raised); }
+.btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+.btn-sm { height: 2.25rem; padding: 0 .875rem; font-size: .875rem; border-radius: .625rem; }
+
+/* Inputs */
+.field { width: 100%; background: var(--bg); border: 1px solid var(--input); border-radius: .75rem; padding: .7rem .875rem; font-size: .9375rem; color: var(--fg); outline: none; }
+.field::placeholder { color: var(--muted); }
+.field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+textarea.field { min-height: 6rem; resize: vertical; }
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2rem; }
+
+/* Toggle chips (checkbox / radio pills) */
+.chip { display: inline-flex; align-items: center; gap: .375rem; padding: .45rem .85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: .875rem; cursor: pointer; user-select: none; }
+.chip:has(input:checked) { background: var(--accent-subtle); border-color: var(--accent); color: var(--fg); font-weight: 600; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
