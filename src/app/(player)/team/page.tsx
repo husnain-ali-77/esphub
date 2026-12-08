@@ -14,11 +14,11 @@ export default async function Teams() {
     <>
       <PageHeader title="My teams" sub="One team per game is usually enough." action={<Link href="/team/new" className="btn btn-primary btn-sm"><Plus className="size-4" aria-hidden />New team</Link>} />
       {teams.length ? (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="stagger grid gap-3 md:grid-cols-2">
           {teams.map((t) => {
             const size = gameInfo(t.game).teamSize;
             return (
-              <Link key={t.id} href={`/team/${t.id}`} className="rounded-2xl border border-line bg-card p-4 hover:border-input">
+              <Link key={t.id} href={`/team/${t.id}`} className="lift rounded-2xl border border-line bg-card p-4 hover:border-input">
                 <div className="flex items-center justify-between"><h2 className="t-h2">{t.name}</h2>{t.captain_id === u.id && <Badge tone="accent"><Crown className="size-3" aria-hidden />Captain</Badge>}</div>
                 <p className="text-sm text-muted">{t.game} · {t.city || "No city"} · Captain {t.captain_name}</p>
                 <div className="mt-3 flex items-center gap-3"><Meter value={t.member_count} max={size} /><span className="shrink-0 text-xs text-muted">{t.member_count}/{size} players</span></div>

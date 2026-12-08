@@ -6,6 +6,7 @@ import { Avatar, Badge, Logo } from "./ui";
 import { IconLink, NavLink, type IconName } from "./NavLink";
 import { ThemeToggle } from "./ThemeToggle";
 import Link from "next/link";
+import { PendingButton } from "@/components/PendingButton";
 
 type Item = { href: string; label: string; icon: IconName; exact?: boolean };
 
@@ -74,7 +75,7 @@ export async function AppShell({ user, children }: { user: User; children: React
           </div>
           <div className="flex gap-2">
             <ThemeToggle />
-            <form action={logout} className="flex-1"><button className="btn btn-ghost btn-sm w-full justify-start text-muted"><LogOut className="size-4" aria-hidden />Log out</button></form>
+            <form action={logout} className="flex-1"><PendingButton className="btn btn-ghost btn-sm w-full justify-start text-muted"><LogOut className="size-4" aria-hidden />Log out</PendingButton></form>
           </div>
         </div>
       </aside>

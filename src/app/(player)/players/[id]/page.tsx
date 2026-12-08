@@ -6,6 +6,7 @@ import { DAYS, INVITE_MESSAGES, SLOTS, sharedHours, splitList } from "@/lib/game
 import { respondInvite, sendInvite } from "@/app/actions";
 import { Avatar, Badge, Card, PageHeader } from "@/components/ui";
 import { ConfirmSubmit } from "@/components/ConfirmSubmit";
+import { PendingButton } from "@/components/PendingButton";
 
 export default async function PlayerProfile({ params }: { params: Promise<{ id: string }> }) {
   const me = await requireUser(["player"]);
@@ -86,7 +87,7 @@ export default async function PlayerProfile({ params }: { params: Promise<{ id: 
               <>
                 <h2 className="t-h2">{p.name} invited you</h2>
                 <div className="mt-3 flex gap-2">
-                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={invite!.id} /><input type="hidden" name="accept" value="1" /><input type="hidden" name="back" value={`/players/${id}`} /><button className="btn btn-primary w-full">Accept</button></form>
+                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={invite!.id} /><input type="hidden" name="accept" value="1" /><input type="hidden" name="back" value={`/players/${id}`} /><PendingButton className="btn btn-primary w-full">Accept</PendingButton></form>
                   <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={invite!.id} /><input type="hidden" name="accept" value="0" /><input type="hidden" name="back" value={`/players/${id}`} /><ConfirmSubmit label="Decline" className="btn btn-secondary w-full" title={`Decline ${p.name}'s invite?`} message={`${p.name} will be told you declined. You can undo this right after.`} confirmLabel="Decline" /></form>
                 </div>
               </>
@@ -108,7 +109,7 @@ export default async function PlayerProfile({ params }: { params: Promise<{ id: 
                 <p className="mt-3 text-xs text-muted">
                   {teams.some((t) => t.captain_id === me.id) ? "If they accept, they'll join your team for that game (if there's space)." : "You don't captain a team yet, so this is a connection invite."}
                 </p>
-                <button className="btn btn-primary mt-4 w-full">Send invite</button>
+                <PendingButton className="btn btn-primary mt-4 w-full">Send invite</PendingButton>
               </form>
             )}
           </Card>

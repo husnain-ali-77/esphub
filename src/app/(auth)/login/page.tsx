@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock } from "lucide-react";
 import { demoLogin, login } from "@/app/actions";
 import { Field, Form, Submit } from "@/components/form";
+import { PendingButton } from "@/components/PendingButton";
 
 export const metadata = { title: "Log in" };
 
@@ -35,10 +36,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="grid gap-2">
           {DEMOS.map((d) => (
             <form key={d.email} action={demoLogin.bind(null, d.email)}>
-              <button className="flex w-full items-center justify-between rounded-xl border border-line bg-bg px-3 py-2.5 text-left hover:border-accent">
+              <PendingButton className="flex w-full items-center justify-between rounded-xl border border-line bg-bg px-3 py-2.5 text-left hover:border-accent">
                 <span><span className="block text-sm font-semibold">{d.label}</span><span className="block text-xs text-muted">{d.who}</span></span>
                 <span className="text-sm text-accent">Enter →</span>
-              </button>
+              </PendingButton>
             </form>
           ))}
         </div>

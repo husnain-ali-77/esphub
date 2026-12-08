@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { q, one } from "@/lib/db";
+import { q, one, resetDemoData } from "@/lib/db";
 import { createSession, currentUser, destroySession, homeFor, requireUser, type Role } from "@/lib/auth";
 import { gameInfo, rankValue, GAME_NAMES } from "@/lib/games";
 import { eligibility, getEvent, getTeam, notify, teamMembers } from "@/lib/data";
@@ -331,4 +331,10 @@ export async function undoLast(token: string, back: string) {
   }
   if (kind === "report" && u.role === "admin") await q(`UPDATE reports SET status = 'open' WHERE id = $1`, [id]);
   redirect(withToast(back.startsWith("/") ? back : "/", "Undone"));
+}
+
+export async function resetDemo() {
+  await requireUser(["admin"]);
+  await resetDemoData();
+  redirect(withToast("/admin", "Demo data reset to the starting sample data"));
 }

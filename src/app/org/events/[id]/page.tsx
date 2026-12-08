@@ -7,6 +7,7 @@ import { ago, fmtDateTime, toLocalInput } from "@/lib/format";
 import { changeEventTime, deleteEvent, publishEvent } from "@/app/actions";
 import { Badge, Card, Meter, PageHeader, Stat } from "@/components/ui";
 import { ConfirmSubmit } from "@/components/ConfirmSubmit";
+import { PendingButton } from "@/components/PendingButton";
 
 export default async function ManageEvent({ params }: { params: Promise<{ id: string }> }) {
   const u = await requireUser(["organizer"]);
@@ -25,7 +26,7 @@ export default async function ManageEvent({ params }: { params: Promise<{ id: st
           <p className="flex-1 text-sm">This event is a draft. Players can't see it until you publish.</p>
           <div className="flex gap-2">
             <form action={deleteEvent}><input type="hidden" name="id" value={ev.id} /><ConfirmSubmit label="Delete draft" className="btn btn-ghost btn-sm text-danger" title={`Delete ${ev.title}?`} message="This draft and everything in it will be deleted. This can't be undone." confirmLabel="Delete draft" /></form>
-            <form action={publishEvent}><input type="hidden" name="id" value={ev.id} /><button className="btn btn-primary btn-sm" disabled={u.org_status !== "approved"}>Publish now</button></form>
+            <form action={publishEvent}><input type="hidden" name="id" value={ev.id} /><PendingButton className="btn btn-primary btn-sm" disabled={u.org_status !== "approved"}>Publish now</PendingButton></form>
           </div>
         </Card>
       )}

@@ -65,7 +65,7 @@ export function Meter({ value, max }: { value: number; max: number }) {
   const pct = Math.min(100, Math.round((value / Math.max(1, max)) * 100));
   return (
     <div className="h-1.5 w-full overflow-hidden rounded-full bg-raised" role="progressbar" aria-valuenow={value} aria-valuemax={max} aria-valuemin={0}>
-      <div className={`h-full rounded-full ${pct >= 100 ? "bg-danger" : "bg-accent"}`} style={{ width: `${pct}%` }} />
+      <div className={`meter-fill h-full rounded-full ${pct >= 100 ? "bg-danger" : "bg-accent"}`} style={{ width: `${pct}%` }} />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import "@fontsource/rubik/700.css";
 import "./globals.css";
 import { Toast } from "@/components/Toast";
 import { OfflineBanner } from "@/components/OfflineBanner";
+import { NavProgress } from "@/components/NavProgress";
 
 export const metadata: Metadata = {
   title: { default: "EspHub", template: "%s · EspHub" },
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <OfflineBanner />
         {children}
         <Suspense>
+          <NavProgress />
           <Toast />
         </Suspense>
       </body>

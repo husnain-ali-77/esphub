@@ -8,7 +8,7 @@ import { Avatar, Badge, Meter } from "./ui";
 export function EventCard({ ev, extra }: { ev: EventRow; extra?: React.ReactNode }) {
   const full = ev.reg_count >= ev.slots;
   return (
-    <Link href={`/events/${ev.id}`} className="block rounded-2xl border border-line bg-card p-4 transition hover:border-input">
+    <Link href={`/events/${ev.id}`} className="lift block rounded-2xl border border-line bg-card p-4 hover:border-input">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap gap-1.5"><Badge tone="accent">{gameInfo(ev.game).short}</Badge><Badge>{ev.format}</Badge>{full && <Badge tone="danger">Full · waitlist</Badge>}</div>
@@ -33,7 +33,7 @@ export function EventCard({ ev, extra }: { ev: EventRow; extra?: React.ReactNode
 
 export function PlayerRow({ p }: { p: { id: number; name: string; city: string; rank: string; role: string; shared: number; invited?: boolean } }) {
   return (
-    <Link href={`/players/${p.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-card p-3.5 transition hover:border-input">
+    <Link href={`/players/${p.id}`} className="lift flex items-center gap-3 rounded-2xl border border-line bg-card p-3.5 hover:border-input">
       <Avatar name={p.name} />
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold">{p.name}</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, startTransition, useActionState, useContext } from "react";
+import { createContext, startTransition, useActionState, useContext, useEffect } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
 import type { FormState } from "@/app/actions";
 
@@ -9,6 +9,8 @@ const Ctx = createContext<{ state: FormState; pending: boolean }>({ state: undef
 /** A form wired to a server action that returns field errors. */
 export function Form({ action, children, className }: { action: (s: FormState, f: FormData) => Promise<FormState>; children: React.ReactNode; className?: string }) {
   const [state, formAction, pending] = useActionState(action, undefined);
+  // Tell the top loading bar the form finished (when it shows errors instead of moving to a new page).
+  useEffect(() => { if (!pending && state) window.dispatchEvent(new Event("esphub:done")); }, [pending, state]);
   // Submit manually so React doesn't clear the fields when the server returns errors.
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

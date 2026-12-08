@@ -36,7 +36,7 @@ export default async function Home() {
           <section>
             <div className="mb-3 flex items-center justify-between"><h2 className="t-h2">Your upcoming events</h2><Link href="/events" className="text-sm text-accent">Browse events</Link></div>
             {regs.length ? (
-              <div className="grid gap-3">
+              <div className="stagger grid gap-3">
                 {regs.map((r) => <EventCard key={r.id} ev={r} extra={<p className="mt-3 text-sm">{r.reg_status === "waitlist" ? <Badge tone="warn">Waitlist</Badge> : <Badge tone="accent">Registered</Badge>} <span className="text-muted">as {r.team_name}</span></p>} />)}
               </div>
             ) : <Empty title="No events yet">Find an event your squad can enter. <Link href="/events" className="text-accent">See events</Link></Empty>}
@@ -45,13 +45,13 @@ export default async function Home() {
           {forYou.length > 0 && (
             <section>
               <h2 className="t-h2 mb-3">Events for you</h2>
-              <div className="grid gap-3 md:grid-cols-2">{forYou.map((e) => <EventCard key={e.id} ev={e} />)}</div>
+              <div className="stagger grid gap-3 md:grid-cols-2">{forYou.map((e) => <EventCard key={e.id} ev={e} />)}</div>
             </section>
           )}
 
           <section>
             <div className="mb-3 flex items-center justify-between"><h2 className="t-h2">Players who fit your schedule</h2><Link href="/players" className="text-sm text-accent">Find more</Link></div>
-            {suggested.length ? <div className="grid gap-2">{suggested.map((p) => <PlayerRow key={p.id} p={p} />)}</div> : <Empty title="No matches yet" />}
+            {suggested.length ? <div className="stagger grid gap-2">{suggested.map((p) => <PlayerRow key={p.id} p={p} />)}</div> : <Empty title="No matches yet" />}
           </section>
         </div>
 

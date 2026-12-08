@@ -56,7 +56,7 @@ export default async function Players({ searchParams }: { searchParams: SP }) {
         <section aria-live="polite">
           <p className="mb-3 text-sm text-muted">{results.length} {game} player{results.length === 1 ? "" : "s"}</p>
           {results.length ? (
-            <div className="grid gap-2">{results.map((p) => <PlayerRow key={p.id} p={p} />)}</div>
+            <div className="stagger grid gap-2">{results.map((p) => <PlayerRow key={p.id} p={p} />)}</div>
           ) : (
             <Empty title="No players match these filters">Try removing a role or choosing “Any city”. <Link href={`/players?game=${encodeURIComponent(game)}`} className="text-accent">Clear filters</Link></Empty>
           )}

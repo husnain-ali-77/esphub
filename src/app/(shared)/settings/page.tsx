@@ -1,8 +1,10 @@
 import { LogOut } from "lucide-react";
 import { requireUser } from "@/lib/auth";
-import { logout, updateSettings } from "@/app/actions";
+import { logout, resetDemo, updateSettings } from "@/app/actions";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { Card, PageHeader } from "@/components/ui";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { PendingButton } from "@/components/PendingButton";
 
 export const metadata = { title: "Settings" };
 
@@ -38,7 +40,18 @@ export default async function Settings() {
                   ))}
                 </div>
               </fieldset>
-              <button className="btn btn-primary mt-6">Save settings</button>
+              <PendingButton className="btn btn-primary mt-6">Save settings</PendingButton>
+            </form>
+          </Card>
+        )}
+
+        {u.role === "admin" && (
+          <Card>
+            <h2 className="t-h2">Demo data</h2>
+            <p className="mt-1 text-sm text-muted">Put every account, team, event, invite, application and report back to the starting sample data. Use this before a demo.</p>
+            <form action={resetDemo} className="mt-4">
+              <ConfirmSubmit label="Reset demo data" title="Reset all demo data?" confirmLabel="Reset everything"
+                message="Everything people have added or changed (new accounts, teams, events, invites and decisions) will be deleted and the sample data loaded again. This can't be undone." />
             </form>
           </Card>
         )}
@@ -46,7 +59,7 @@ export default async function Settings() {
         <Card>
           <h2 className="t-h2">Account</h2>
           <p className="mt-1 text-sm text-muted">Logged in as {u.email}</p>
-          <form action={logout} className="mt-4"><button className="btn btn-danger"><LogOut className="size-4" aria-hidden />Log out</button></form>
+          <form action={logout} className="mt-4"><PendingButton className="btn btn-danger"><LogOut className="size-4" aria-hidden />Log out</PendingButton></form>
         </Card>
       </div>
     </>

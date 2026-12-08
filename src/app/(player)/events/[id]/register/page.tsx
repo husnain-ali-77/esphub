@@ -4,6 +4,7 @@ import { eligibility, getEvent, myTeams, teamMembers, teamRegistration } from "@
 import { fmtDateTime } from "@/lib/format";
 import { registerTeam } from "@/app/actions";
 import { Avatar, Card, PageHeader } from "@/components/ui";
+import { PendingButton } from "@/components/PendingButton";
 
 export const metadata = { title: "Confirm registration" };
 
@@ -37,7 +38,7 @@ export default async function Register({ params }: { params: Promise<{ id: strin
         <form action={registerTeam} className="mt-5">
           <input type="hidden" name="event" value={ev.id} />
           <input type="hidden" name="team" value={team.id} />
-          <button className="btn btn-primary w-full">{full ? "Join waitlist" : "Confirm registration"}</button>
+          <PendingButton className="btn btn-primary w-full">{full ? "Join waitlist" : "Confirm registration"}</PendingButton>
         </form>
       </Card>
     </>

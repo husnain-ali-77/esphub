@@ -30,7 +30,7 @@ export function Toast() {
   if (!msg) return null;
   return (
     <div role="status" aria-live="polite" className="fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-8">
-      <div className="flex max-w-md items-center gap-3 rounded-xl border border-line bg-raised px-4 py-3 shadow-lg">
+      <div className="toast-in flex max-w-md items-center gap-3 rounded-xl border border-line bg-raised px-4 py-3 shadow-lg">
         <CheckCircle2 className="size-5 shrink-0 text-accent" aria-hidden />
         <span className="text-sm">{msg.text}</span>
         {msg.undo && (

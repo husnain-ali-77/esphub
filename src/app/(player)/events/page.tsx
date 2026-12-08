@@ -38,7 +38,7 @@ export default async function Events({ searchParams }: { searchParams: Promise<R
         </form>
       </div>
       {events.length ? (
-        <div className="grid gap-3 md:grid-cols-2">{events.map((e) => <EventCard key={e.id} ev={e} />)}</div>
+        <div className="stagger grid gap-3 md:grid-cols-2">{events.map((e) => <EventCard key={e.id} ev={e} />)}</div>
       ) : <Empty title="No events match">Try another game or format. <Link href="/events" className="text-accent">Show all events</Link></Empty>}
     </>
   );

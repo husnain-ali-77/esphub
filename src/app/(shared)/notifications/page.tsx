@@ -7,6 +7,7 @@ import { ago } from "@/lib/format";
 import { respondInvite } from "@/app/actions";
 import { Avatar, Card, Empty, PageHeader } from "@/components/ui";
 import { ConfirmSubmit } from "@/components/ConfirmSubmit";
+import { PendingButton } from "@/components/PendingButton";
 
 export const metadata = { title: "Notifications" };
 
@@ -22,7 +23,7 @@ export default async function Notifications() {
       {invites.length > 0 && (
         <section className="mb-8">
           <h2 className="t-h2 mb-3">Team invites</h2>
-          <div className="grid gap-3">
+          <div className="stagger grid gap-3">
             {invites.map((i) => (
               <Card key={i.id}>
                 <div className="flex items-start gap-3">
@@ -34,7 +35,7 @@ export default async function Notifications() {
                   </div>
                 </div>
                 <div className="mt-4 flex gap-2">
-                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={i.id} /><input type="hidden" name="accept" value="1" /><button className="btn btn-primary btn-sm w-full">Accept</button></form>
+                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={i.id} /><input type="hidden" name="accept" value="1" /><PendingButton className="btn btn-primary btn-sm w-full">Accept</PendingButton></form>
                   <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={i.id} /><input type="hidden" name="accept" value="0" /><ConfirmSubmit label="Decline" className="btn btn-secondary btn-sm w-full" title={`Decline ${i.from_name}'s invite?`} message={`${i.from_name} will be told you declined. You can undo this right after.`} confirmLabel="Decline" /></form>
                   <Link href={`/players/${i.from_id}`} className="btn btn-ghost btn-sm">View profile</Link>
                 </div>
@@ -47,7 +48,7 @@ export default async function Notifications() {
       <section>
         <h2 className="t-h2 mb-3">Updates</h2>
         {list.length ? (
-          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
+          <ul className="stagger divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
             {list.map((n) => {
               const body = (
                 <div className="flex items-start gap-3 px-4 py-3.5">

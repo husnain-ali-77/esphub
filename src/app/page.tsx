@@ -23,7 +23,7 @@ export default async function Landing() {
           <Link href="/login" className="btn btn-ghost btn-sm">Log in</Link>
         </div>
       </header>
-      <main className="flex flex-1 flex-col justify-center py-10">
+      <main className="animate-page flex flex-1 flex-col justify-center py-10">
         <p className="t-label text-accent!">Esports in Pakistan</p>
         <h1 className="t-display mt-3 max-w-2xl md:text-5xl md:leading-[1.1]">Find your squad. Play real tournaments.</h1>
         <p className="mt-4 max-w-xl text-lg text-muted">EspHub helps PUBG Mobile, Valorant, Free Fire and COD Mobile players find teammates and register for events from verified organizers.</p>
@@ -31,9 +31,9 @@ export default async function Landing() {
           <Link href="/signup" className="btn btn-primary h-12 px-6">Get started</Link>
           <Link href="/login" className="btn btn-secondary h-12 px-6">I already have an account</Link>
         </div>
-        <ol className="mt-14 grid gap-4 md:grid-cols-3">
+        <ol className="stagger mt-14 grid gap-4 md:grid-cols-3">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="rounded-2xl border border-line bg-card p-5">
+            <li key={s.title} className="lift rounded-2xl border border-line bg-card p-5">
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-xl bg-accent-subtle text-accent"><s.icon className="size-5" aria-hidden /></span>
                 <span className="text-sm text-muted">Step {i + 1}</span>

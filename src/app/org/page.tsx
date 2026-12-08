@@ -6,6 +6,7 @@ import { orgEvents } from "@/lib/data";
 import { ago, fmtDateTime } from "@/lib/format";
 import { reapply } from "@/app/actions";
 import { Badge, Card, Empty, Meter, PageHeader, Stat } from "@/components/ui";
+import { PendingButton } from "@/components/PendingButton";
 
 export const metadata = { title: "Organizer dashboard" };
 
@@ -37,12 +38,12 @@ export default async function OrgDashboard() {
           <form action={reapply} className="mt-4 space-y-3">
             <textarea name="org_note" defaultValue={u.org_note} className="field" aria-label="About your past events" />
             <input name="org_links" defaultValue={u.org_links} className="field" aria-label="Proof links" placeholder="Proof links" />
-            <button className="btn btn-primary btn-sm">Apply again</button>
+            <PendingButton className="btn btn-primary btn-sm">Apply again</PendingButton>
           </form>
         </Card>
       )}
 
-      <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="stagger mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Live events" value={open.length} />
         <Stat label="Teams registered" value={teams} sub={`of ${slots} slots`} />
         <Stat label="Drafts" value={events.length - open.length} />
@@ -56,7 +57,7 @@ export default async function OrgDashboard() {
             <div className="overflow-x-auto rounded-2xl border border-line bg-card">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-line text-muted"><tr><th className="px-4 py-3 font-medium">Event</th><th className="px-4 py-3 font-medium">Date</th><th className="px-4 py-3 font-medium">Teams</th><th className="px-4 py-3 font-medium">Status</th></tr></thead>
-                <tbody className="divide-y divide-line">
+                <tbody className="stagger divide-y divide-line">
                   {events.map((e) => (
                     <tr key={e.id} className="hover:bg-raised">
                       <td className="px-4 py-3"><Link href={`/org/events/${e.id}`} className="font-semibold hover:text-accent">{e.title}</Link><p className="text-xs text-muted">{e.game} · {e.format}</p></td>

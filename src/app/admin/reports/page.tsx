@@ -4,6 +4,7 @@ import { q } from "@/lib/db";
 import { ago } from "@/lib/format";
 import { setReport } from "@/app/actions";
 import { Badge, Empty, PageHeader, Tabs } from "@/components/ui";
+import { PendingButton } from "@/components/PendingButton";
 
 export const metadata = { title: "Reports" };
 const TABS = ["open", "reviewed", "dismissed"] as const;
@@ -24,7 +25,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
         <div className="overflow-x-auto rounded-2xl border border-line bg-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-line text-muted"><tr><th className="px-4 py-3 font-medium">Item</th><th className="px-4 py-3 font-medium">Type</th><th className="px-4 py-3 font-medium">Reports</th><th className="px-4 py-3 font-medium">Risk</th>{tab === "open" && <th className="px-4 py-3 font-medium"><span className="sr-only">Actions</span></th>}</tr></thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="stagger divide-y divide-line">
               {list.map((r) => (
                 <tr key={r.id}>
                   <td className="px-4 py-3 font-semibold">{r.item}<p className="text-xs font-normal text-muted">{ago(r.created_at)}</p></td>
@@ -34,8 +35,8 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
                   {tab === "open" && (
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
-                        <form action={setReport}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="dismissed" /><button className="btn btn-ghost btn-sm">Dismiss</button></form>
-                        <form action={setReport}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="reviewed" /><button className="btn btn-primary btn-sm">Mark reviewed</button></form>
+                        <form action={setReport}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="dismissed" /><PendingButton className="btn btn-ghost btn-sm">Dismiss</PendingButton></form>
+                        <form action={setReport}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="reviewed" /><PendingButton className="btn btn-primary btn-sm">Mark reviewed</PendingButton></form>
                       </div>
                     </td>
                   )}

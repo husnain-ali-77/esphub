@@ -6,6 +6,7 @@ import { ago } from "@/lib/format";
 import { reviewOrganizer } from "@/app/actions";
 import { Avatar, Badge, Card, Empty, PageHeader, Tabs } from "@/components/ui";
 import { ConfirmSubmit } from "@/components/ConfirmSubmit";
+import { PendingButton } from "@/components/PendingButton";
 
 export const metadata = { title: "Organizer applications" };
 const TABS = ["pending", "approved", "rejected"] as const;
@@ -23,7 +24,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <PageHeader title="Organizer applications" sub="Check each organizer before they can publish events." />
       <Tabs active={`/admin${tab === "pending" ? "" : `?tab=${tab}`}`} items={TABS.map((t) => ({ href: `/admin${t === "pending" ? "" : `?tab=${t}`}`, label: t[0].toUpperCase() + t.slice(1), count: counts[t] ?? 0 }))} />
       {list.length === 0 ? <Empty title={tab === "pending" ? "No applications waiting" : `No ${tab} organizers`}>{tab === "pending" ? "You're all caught up." : null}</Empty> : (
-        <div className="grid gap-4">
+        <div className="stagger grid gap-4">
           {list.map((o) => (
             <Card key={o.id}>
               <div className="flex items-start gap-3">
@@ -39,13 +40,13 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
 
               {tab === "pending" && (
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <form action={reviewOrganizer}><input type="hidden" name="id" value={o.id} /><input type="hidden" name="decision" value="approve" /><button className="btn btn-primary btn-sm">Approve</button></form>
+                  <form action={reviewOrganizer}><input type="hidden" name="id" value={o.id} /><input type="hidden" name="decision" value="approve" /><PendingButton className="btn btn-primary btn-sm">Approve</PendingButton></form>
                   <details className="group">
                     <summary className="btn btn-secondary btn-sm cursor-pointer list-none">Ask for info</summary>
                     <form action={reviewOrganizer} className="mt-2 w-72 max-w-full space-y-2">
                       <input type="hidden" name="id" value={o.id} /><input type="hidden" name="decision" value="info" />
                       <textarea name="message" className="field min-h-20!" defaultValue="Please add photos or links from your past events." aria-label="Message to organizer" />
-                      <button className="btn btn-secondary btn-sm">Send request</button>
+                      <PendingButton className="btn btn-secondary btn-sm">Send request</PendingButton>
                     </form>
                   </details>
                   <details>
@@ -63,7 +64,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                 </div>
               )}
               {tab === "rejected" && (
-                <form action={reviewOrganizer} className="mt-4"><input type="hidden" name="id" value={o.id} /><input type="hidden" name="decision" value="approve" /><button className="btn btn-secondary btn-sm">Approve anyway</button></form>
+                <form action={reviewOrganizer} className="mt-4"><input type="hidden" name="id" value={o.id} /><input type="hidden" name="decision" value="approve" /><PendingButton className="btn btn-secondary btn-sm">Approve anyway</PendingButton></form>
               )}
             </Card>
           ))}

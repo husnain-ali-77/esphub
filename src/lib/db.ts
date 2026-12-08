@@ -35,6 +35,12 @@ async function getRaw(): Promise<QueryFn> {
 
 async function setup() {
   const raw = await getRaw();
+  // Fast path: if the database is already set up, one quick query is enough.
+  try {
+    if ((await raw(`SELECT 1 FROM meta WHERE key = 'seeded'`)).length) return;
+  } catch {
+    // Tables don't exist yet: create them below.
+  }
   for (const stmt of SCHEMA) await raw(stmt);
   // Only one instance wins this insert, so sample data is added exactly once.
   const won = await raw(`INSERT INTO meta (key, value) VALUES ('seeded', now()::text) ON CONFLICT (key) DO NOTHING RETURNING key`);
@@ -55,4 +61,12 @@ export async function q<T = Row>(text: string, params: unknown[] = []): Promise<
 export async function one<T = Row>(text: string, params: unknown[] = []): Promise<T | null> {
   const rows = await q<T>(text, params);
   return rows[0] ?? null;
+}
+
+/** Wipe everything and load the starting sample data again (admin "Reset demo data"). */
+export async function resetDemoData() {
+  await ensureDb();
+  const raw = await getRaw();
+  await raw(`TRUNCATE registrations, invites, notifications, team_members, teams, events, news, reports, player_games, users RESTART IDENTITY CASCADE`);
+  await seed(raw);
 }

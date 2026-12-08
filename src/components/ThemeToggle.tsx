@@ -10,7 +10,10 @@ export function ThemeToggle({ withLabel }: { withLabel?: boolean }) {
   function toggle() {
     const next = !dark;
     setDark(next);
-    document.documentElement.classList.toggle("dark", next);
+    const html = document.documentElement;
+    html.classList.add("theme-fade");
+    html.classList.toggle("dark", next);
+    setTimeout(() => html.classList.remove("theme-fade"), 350);
     setTheme(next ? "dark" : "light");
   }
   return (

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
@@ -33,11 +34,12 @@ export async function getSession(): Promise<{ uid: number; role: Role } | null> 
   }
 }
 
-export async function currentUser(): Promise<User | null> {
+/** The logged-in user. Cached per request, so the layout and the page share one database lookup. */
+export const currentUser = cache(async (): Promise<User | null> => {
   const s = await getSession();
   if (!s) return null;
   return one<User>(`SELECT * FROM users WHERE id = $1`, [s.uid]);
-}
+});
 
 export function homeFor(u: Pick<User, "role" | "onboarded">) {
   if (u.role === "admin") return "/admin";
