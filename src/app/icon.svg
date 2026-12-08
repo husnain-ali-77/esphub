@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="262 290 500 444" role="img" aria-label="EspHub">
+  <g fill="#34d27b" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+    <path d="M268 296H462V372H345V473H424.6A97 97 0 0 0 422.5 548H345V650H475V602.2A97 97 0 0 0 550 602.2V727H268Z"/>
+    <path d="M475 296H550V423.8A97 97 0 0 0 475 423.8Z"/>
+    <path d="M680 296H755V727H680V548H603.5A97 97 0 0 0 601.4 473H680Z"/>
+  </g>
+  <g fill="#f2f2f2" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+    <path id="k" d="M489 451Q489 437 503 437H523Q537 437 537 451V476L513 499L489 476Z"/>
+    <use href="#k" transform="rotate(90 513 513)"/>
+    <use href="#k" transform="rotate(180 513 513)"/>
+    <use href="#k" transform="rotate(270 513 513)"/>
+  </g>
+</svg>

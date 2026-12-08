@@ -4,7 +4,8 @@ import { initial } from "@/lib/format";
 export function Logo({ href = "/", small }: { href?: string; small?: boolean }) {
   return (
     <Link href={href} className="flex items-center gap-2 font-bold" aria-label="EspHub home">
-      <span className={`grid place-items-center rounded-lg bg-accent text-on-accent ${small ? "size-7 text-xs" : "size-8 text-sm"}`}>EH</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.svg" alt="" className={small ? "h-7 w-auto" : "h-8 w-auto"} />
       <span className={small ? "text-base" : "text-lg"}>EspHub</span>
     </Link>
   );
