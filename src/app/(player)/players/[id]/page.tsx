@@ -5,6 +5,7 @@ import { gamesOf, getUser, inviteBetween, myTeams } from "@/lib/data";
 import { DAYS, INVITE_MESSAGES, SLOTS, sharedHours, splitList } from "@/lib/games";
 import { respondInvite, sendInvite } from "@/app/actions";
 import { Avatar, Badge, Card, PageHeader } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 
 export default async function PlayerProfile({ params }: { params: Promise<{ id: string }> }) {
   const me = await requireUser(["player"]);
@@ -86,7 +87,7 @@ export default async function PlayerProfile({ params }: { params: Promise<{ id: 
                 <h2 className="t-h2">{p.name} invited you</h2>
                 <div className="mt-3 flex gap-2">
                   <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={invite!.id} /><input type="hidden" name="accept" value="1" /><input type="hidden" name="back" value={`/players/${id}`} /><button className="btn btn-primary w-full">Accept</button></form>
-                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={invite!.id} /><input type="hidden" name="accept" value="0" /><input type="hidden" name="back" value={`/players/${id}`} /><button className="btn btn-secondary w-full">Decline</button></form>
+                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={invite!.id} /><input type="hidden" name="accept" value="0" /><input type="hidden" name="back" value={`/players/${id}`} /><ConfirmSubmit label="Decline" className="btn btn-secondary w-full" title={`Decline ${p.name}'s invite?`} message={`${p.name} will be told you declined. You can undo this right after.`} confirmLabel="Decline" /></form>
                 </div>
               </>
             ) : (

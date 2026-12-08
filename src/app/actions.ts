@@ -12,7 +12,8 @@ import { fmtDateTime, fromLocalInput } from "@/lib/format";
 
 export type FormState = { error?: string; errors?: Record<string, string>; ok?: boolean } | undefined;
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const withToast = (path: string, msg: string) => `${path}${path.includes("?") ? "&" : "?"}toast=${encodeURIComponent(msg)}`;
+const withToast = (path: string, msg: string, undo?: string) =>
+  `${path}${path.includes("?") ? "&" : "?"}toast=${encodeURIComponent(msg)}${undo ? `&undo=${encodeURIComponent(undo)}` : ""}`;
 
 /* ---------- Auth ---------- */
 
@@ -133,7 +134,7 @@ export async function respondInvite(f: FormData) {
   await q(`UPDATE invites SET status = $2 WHERE id = $1`, [id, accept ? "accepted" : "declined"]);
   if (!accept) {
     await notify(inv.from_id, `${u.name} declined your invite.`, `/players/${u.id}`);
-    redirect(withToast(back, "Invite declined"));
+    redirect(withToast(back, "Invite declined", `invite:${id}`));
   }
   let joined = "";
   if (inv.team_id) {
@@ -310,11 +311,24 @@ export async function reapply(f: FormData) {
 export async function setReport(f: FormData) {
   await requireUser(["admin"]);
   await q(`UPDATE reports SET status = $2 WHERE id = $1`, [Number(f.get("id")), s(f, "status")]);
-  redirect(withToast("/admin/reports", s(f, "status") === "reviewed" ? "Marked as reviewed" : "Report dismissed"));
+  redirect(withToast("/admin/reports", s(f, "status") === "reviewed" ? "Marked as reviewed" : "Report dismissed", `report:${Number(f.get("id"))}`));
 }
 
 export async function markAllRead() {
   const u = await requireUser();
   await q(`UPDATE notifications SET read = true WHERE user_id = $1`, [u.id]);
   revalidatePath("/notifications");
+}
+
+/** Undo the last decline or report decision (offered in the toast for a few seconds). */
+export async function undoLast(token: string, back: string) {
+  const u = await requireUser();
+  const [kind, raw] = token.split(":");
+  const id = Number(raw);
+  if (kind === "invite" && u.role === "player") {
+    const inv = await one<{ from_id: number }>(`UPDATE invites SET status = 'pending' WHERE id = $1 AND to_id = $2 AND status = 'declined' RETURNING from_id`, [id, u.id]);
+    if (inv) await q(`DELETE FROM notifications WHERE id = (SELECT id FROM notifications WHERE user_id = $1 AND text = $2 ORDER BY id DESC LIMIT 1)`, [inv.from_id, `${u.name} declined your invite.`]);
+  }
+  if (kind === "report" && u.role === "admin") await q(`UPDATE reports SET status = 'open' WHERE id = $1`, [id]);
+  redirect(withToast(back.startsWith("/") ? back : "/", "Undone"));
 }

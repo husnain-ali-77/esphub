@@ -7,6 +7,7 @@ import { gameInfo } from "@/lib/games";
 import { fmtDateTime } from "@/lib/format";
 import { leaveTeam, removeMember } from "@/app/actions";
 import { Avatar, Badge, Card, Meter, PageHeader } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 
 export default async function TeamPage({ params }: { params: Promise<{ id: string }> }) {
   const u = await requireUser(["player"]);
@@ -35,7 +36,7 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
                   <p className="text-sm text-muted">{m.role_label || "Player"}{m.rank ? ` · ${m.rank}` : ""}</p>
                 </div>
                 {m.id === team.captain_id ? <Badge tone="accent"><Crown className="size-3" aria-hidden />Captain</Badge>
-                  : captain && <form action={removeMember}><input type="hidden" name="team" value={team.id} /><input type="hidden" name="user" value={m.id} /><button className="btn btn-ghost btn-sm text-danger" aria-label={`Remove ${m.name}`}>Remove</button></form>}
+                  : captain && <form action={removeMember}><input type="hidden" name="team" value={team.id} /><input type="hidden" name="user" value={m.id} /><ConfirmSubmit label="Remove" className="btn btn-ghost btn-sm text-danger" title={`Remove ${m.name}?`} message={`${m.name} will be taken off ${team.name} and notified. You can invite them again later.`} confirmLabel="Remove player" /></form>}
               </li>
             ))}
           </ul>
@@ -51,7 +52,10 @@ export default async function TeamPage({ params }: { params: Promise<{ id: strin
             <form action={leaveTeam}>
               <input type="hidden" name="team" value={team.id} />
               <p className="mb-3 text-sm text-muted">{captain ? "Deleting the team removes it from all events." : "You can rejoin if the captain invites you again."}</p>
-              <button className="btn btn-danger w-full">{captain ? "Delete team" : "Leave team"}</button>
+              <ConfirmSubmit label={captain ? "Delete team" : "Leave team"} className="btn btn-danger w-full"
+                title={captain ? `Delete ${team.name}?` : `Leave ${team.name}?`}
+                message={captain ? `This removes the team for all ${members.length} players and takes it out of every event it's registered for. This can't be undone.` : `You'll be removed from the roster and the captain will be told. You can only rejoin if they invite you again.`}
+                confirmLabel={captain ? "Delete team" : "Leave team"} />
             </form>
           </Card>
         </div>

@@ -6,6 +6,7 @@ import { eventRegistrations, getEvent } from "@/lib/data";
 import { ago, fmtDateTime, toLocalInput } from "@/lib/format";
 import { changeEventTime, deleteEvent, publishEvent } from "@/app/actions";
 import { Badge, Card, Meter, PageHeader, Stat } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 
 export default async function ManageEvent({ params }: { params: Promise<{ id: string }> }) {
   const u = await requireUser(["organizer"]);
@@ -23,7 +24,7 @@ export default async function ManageEvent({ params }: { params: Promise<{ id: st
         <Card className="mb-6 flex flex-col gap-3 border-accent! sm:flex-row sm:items-center">
           <p className="flex-1 text-sm">This event is a draft. Players can't see it until you publish.</p>
           <div className="flex gap-2">
-            <form action={deleteEvent}><input type="hidden" name="id" value={ev.id} /><button className="btn btn-ghost btn-sm text-danger">Delete draft</button></form>
+            <form action={deleteEvent}><input type="hidden" name="id" value={ev.id} /><ConfirmSubmit label="Delete draft" className="btn btn-ghost btn-sm text-danger" title={`Delete ${ev.title}?`} message="This draft and everything in it will be deleted. This can't be undone." confirmLabel="Delete draft" /></form>
             <form action={publishEvent}><input type="hidden" name="id" value={ev.id} /><button className="btn btn-primary btn-sm" disabled={u.org_status !== "approved"}>Publish now</button></form>
           </div>
         </Card>
@@ -67,7 +68,8 @@ export default async function ManageEvent({ params }: { params: Promise<{ id: st
               <input type="hidden" name="id" value={ev.id} />
               <label className="text-sm font-medium" htmlFor="new-time">New start (Pakistan time)</label>
               <input id="new-time" name="starts_at" type="datetime-local" required defaultValue={toLocalInput(ev.starts_at)} className="field mt-1.5" />
-              <button className="btn btn-primary mt-4 w-full">Update and notify players</button>
+              <ConfirmSubmit label="Update and notify players" className="btn btn-primary mt-4 w-full" danger={false} title="Change the start time?"
+                message={`Every player in the ${regs.length} registered teams gets a notification with the new time. Make sure the new time is right before you send it.`} confirmLabel="Change time" />
             </form>
           </Card>
         )}

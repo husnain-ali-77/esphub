@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Clock } from "lucide-react";
 import { demoLogin, login } from "@/app/actions";
 import { Field, Form, Submit } from "@/components/form";
 
@@ -10,9 +11,15 @@ const DEMOS = [
   { email: "admin@esphub.pk", label: "Admin", who: "EspHub admin team" },
 ];
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expired?: string }> }) {
+  const expired = (await searchParams).expired === "1";
   return (
     <>
+      {expired && (
+        <p role="status" className="mb-6 flex items-start gap-2 rounded-xl border border-line bg-raised px-3 py-2.5 text-sm">
+          <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />Your session expired. Please log in again to continue.
+        </p>
+      )}
       <h1 className="t-h1">Welcome back</h1>
       <p className="mt-1 mb-6 text-muted">Log in to find teammates and join events.</p>
       <Form action={login}>

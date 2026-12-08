@@ -5,6 +5,7 @@ import { q } from "@/lib/db";
 import { ago } from "@/lib/format";
 import { reviewOrganizer } from "@/app/actions";
 import { Avatar, Badge, Card, Empty, PageHeader, Tabs } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 
 export const metadata = { title: "Organizer applications" };
 const TABS = ["pending", "approved", "rejected"] as const;
@@ -56,7 +57,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                         {REASONS.map((r, i) => <label key={r} className="flex items-center gap-2 text-sm"><input type="radio" name="reason" value={r} defaultChecked={i === 0} className="accent-[var(--danger)]" />{r}</label>)}
                       </fieldset>
                       <textarea name="message" className="field min-h-16!" placeholder="Note for the organizer (optional)" aria-label="Note for the organizer" />
-                      <button className="btn btn-danger btn-sm">Reject application</button>
+                      <ConfirmSubmit label="Reject application" className="btn btn-danger btn-sm" title={`Reject ${o.name}?`} message="They'll be told the reason you picked and won't be able to publish events. They can apply again later." confirmLabel="Reject" />
                     </form>
                   </details>
                 </div>

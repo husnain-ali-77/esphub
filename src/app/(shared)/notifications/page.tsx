@@ -6,6 +6,7 @@ import { notifications, pendingInvites } from "@/lib/data";
 import { ago } from "@/lib/format";
 import { respondInvite } from "@/app/actions";
 import { Avatar, Card, Empty, PageHeader } from "@/components/ui";
+import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 
 export const metadata = { title: "Notifications" };
 
@@ -34,7 +35,7 @@ export default async function Notifications() {
                 </div>
                 <div className="mt-4 flex gap-2">
                   <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={i.id} /><input type="hidden" name="accept" value="1" /><button className="btn btn-primary btn-sm w-full">Accept</button></form>
-                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={i.id} /><input type="hidden" name="accept" value="0" /><button className="btn btn-secondary btn-sm w-full">Decline</button></form>
+                  <form action={respondInvite} className="flex-1"><input type="hidden" name="id" value={i.id} /><input type="hidden" name="accept" value="0" /><ConfirmSubmit label="Decline" className="btn btn-secondary btn-sm w-full" title={`Decline ${i.from_name}'s invite?`} message={`${i.from_name} will be told you declined. You can undo this right after.`} confirmLabel="Decline" /></form>
                   <Link href={`/players/${i.from_id}`} className="btn btn-ghost btn-sm">View profile</Link>
                 </div>
               </Card>

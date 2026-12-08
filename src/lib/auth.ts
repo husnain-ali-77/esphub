@@ -48,7 +48,8 @@ export function homeFor(u: Pick<User, "role" | "onboarded">) {
 /** Use at the top of any protected page. Redirects to login, or to the user's own area if the role doesn't match. */
 export async function requireUser(roles?: Role[]): Promise<User> {
   const u = await currentUser();
-  if (!u) redirect("/login");
+  // A cookie that no longer works (expired, or the account is gone) means the session ran out.
+  if (!u) redirect((await cookies()).has(COOKIE) ? "/login?expired=1" : "/login");
   if (roles && !roles.includes(u.role)) redirect(homeFor(u));
   if (u.role === "player" && !u.onboarded && roles?.includes("player")) redirect("/setup");
   return u;

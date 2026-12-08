@@ -47,6 +47,18 @@ You can also sign up as a new player or organizer.
 - Light and dark themes, using the same colours as our Figma variables.
 - Responsive layout. Players get a top nav on desktop and a bottom nav on mobile. Organizers and admins get a sidebar on desktop and a top bar with tabs on mobile.
 - Toast messages, notification badges, empty states, and labelled form errors that keep what you typed.
+- "Are you sure?" dialogs before risky actions: deleting or leaving a team, removing a player, deleting a draft, rejecting an organizer, changing an event's time and declining an invite.
+- Undo in the toast after declining an invite or dismissing or reviewing a report.
+- Loading placeholders while pages load, a banner when you go offline, a friendly error page with **Try again**, and a "session expired" message that takes you back to login.
+
+## Team and contributions
+
+| Member | Roll No. | Contribution |
+|---|---|---|
+| Husnain Ali (group leader) | 24F-0753 | App build and deployment; Phase 1 contribution; Phase 2 desktop prototyping and tidy-up |
+| Tasleem Ahmed | 24F-0606 | App deployment; Phase 1 contribution; Phase 2 wireframes and sitemaps; Phase 3 component building, mobile prototyping and initial screens |
+
+Section BCS-5D · CS3014 Applied HCI · FAST NUCES Faisalabad
 
 ## Tech
 
