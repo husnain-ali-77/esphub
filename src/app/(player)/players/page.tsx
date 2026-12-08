@@ -29,7 +29,7 @@ export default async function Players({ searchParams }: { searchParams: SP }) {
     <>
       <PageHeader title="Find players" sub="Sorted by hours you're both usually free." />
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <form className="h-fit rounded-2xl border border-line bg-card p-4" aria-label="Filters">
+        <form key={JSON.stringify(sp)} className="h-fit rounded-2xl border border-line bg-card p-4" aria-label="Filters">
           <p className="mb-3 flex items-center gap-2 font-semibold"><SlidersHorizontal className="size-4" aria-hidden />Filters</p>
           <label className="mb-4 block text-sm font-medium">Game
             <select name="game" defaultValue={game} className="field mt-1.5">{GAME_NAMES.map((g) => <option key={g}>{g}</option>)}</select>

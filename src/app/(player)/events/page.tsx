@@ -30,7 +30,7 @@ export default async function Events({ searchParams }: { searchParams: Promise<R
       </div>
       <div className="mb-6 flex flex-wrap items-center gap-2">
         {["", "Online", "LAN"].map((f) => <Link key={f} href={link("format", f)} className={pill(format === f)}>{f || "Any format"}</Link>)}
-        <form className="flex items-center gap-2">
+        <form key={`${game}|${format}|${city}`} className="flex items-center gap-2">
           {game && <input type="hidden" name="game" value={game} />}{format && <input type="hidden" name="format" value={format} />}
           <label className="sr-only" htmlFor="city">City</label>
           <select id="city" name="city" defaultValue={city} className="field h-9 w-40 py-1.5 text-sm"><option value="">Any city</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select>
